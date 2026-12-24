@@ -1,0 +1,16 @@
+[foundry]
+app_name = "__APP_NAME__"
+template_version = __TEMPLATE_VERSION__
+
+[check]
+viewports = ["1024x700", "1440x900", "1920x1080"]
+scenarios = ["empty", "one", "many", "messy"]
+engines = ["chromium"]
+alignment_tolerance_px = 6
+min_hit_target_px = 24
+min_contrast = 4.5
+filter_required_rows = 25
+
+[review]
+fail_on = "never"
+max_total_tokens = 200000

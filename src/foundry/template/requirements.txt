@@ -1,0 +1,2 @@
+flask>=3
+pywebview>=5

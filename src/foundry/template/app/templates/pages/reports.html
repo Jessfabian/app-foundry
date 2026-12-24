@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Reports · {{ app_name }}{% endblock %}
+{% block content %}
+<h1>Reports</h1>
+<dl>
+  {% for name, count in summary.items() %}
+  <dt>{{ name }}</dt>
+  <dd>{{ count }}</dd>
+  {% endfor %}
+</dl>
+{% endblock %}

@@ -1,0 +1,2 @@
+-r requirements.txt
+app-foundry @ git+https://github.com/Jessfabian/app-foundry@v0.1.0

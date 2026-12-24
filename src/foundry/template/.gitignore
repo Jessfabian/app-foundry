@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.foundry/
+.env
+*.db
+.DS_Store
+Thumbs.db
+_site/
