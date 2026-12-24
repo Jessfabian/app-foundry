@@ -371,3 +371,15 @@ Jess and the AI can see the patterns in use. `foundry new --blank` omits it.
 - Kit-owned files (`AGENTS.md`, checklist, hooks) refresh via `foundry update`;
   style files stay owned by each app.
 - AI review findings are warnings, not hard failures, by default.
+
+## 8. Addendum (approved 2026-12-23): live example
+
+- `foundry export --out <dir> [--base-path /repo-name/] [--scenario many]`
+  renders every page of an app to static HTML (data baked in) plus its static
+  files, so it can be hosted on GitHub Pages or any static host.
+- All UI behaviors (collapse, resize, filter, sort, modal, toasts) are plain
+  JS and work in the static export. Actions that need the server (create,
+  edit, delete) show a "Demo — changes aren't saved" toast; a small demo
+  banner marks the page as a live example.
+- The `app-foundry` repo publishes the example app this way to GitHub Pages
+  (`https://jessfabian.github.io/app-foundry/`) via a GitHub Actions workflow.
