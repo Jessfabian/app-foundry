@@ -51,8 +51,8 @@ def write_report(findings: list[Finding], out_dir: Path, skipped: list[str]) -> 
     lines += [f"Skipped: {reason}" for reason in skipped]
     if skipped:
         lines.append("")
-    stages = sorted({f.stage for f in findings}, key=lambda stage: min(
-        SEVERITIES.index(f.severity) for f in findings if f.stage == stage))
+    stages = sorted({f.stage for f in findings}, key=lambda stage: (
+        min(SEVERITIES.index(f.severity) for f in findings if f.stage == stage), stage))
     for stage in stages:
         lines += [f"## {stage}", ""]
         for f in _sorted([f for f in findings if f.stage == stage]):

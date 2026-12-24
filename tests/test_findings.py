@@ -27,3 +27,11 @@ def test_report_groups_by_stage_and_serializes_fields(tmp_path):
     assert data["skipped"] == []
     assert data["findings"][0]["file"] == "static/css/app.css" or data["findings"][1]["file"] == "static/css/app.css"
     assert {f["rule"] for f in data["findings"]} == {"i", "w"}
+
+
+def test_stages_with_equal_severity_sorted_by_name(tmp_path):
+    md, _ = write_report(
+        [Finding("zeta", "error", "z", "z msg", "f"), Finding("alpha", "error", "a", "a msg", "f")], tmp_path, skipped=[]
+    )
+    text = md.read_text()
+    assert text.index("## alpha") < text.index("## zeta")

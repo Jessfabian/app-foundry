@@ -39,8 +39,11 @@ class FoundryConfig:
 
 
 def _parse_viewport(text: str) -> tuple[int, int]:
-    width, height = text.lower().split("x")
-    return int(width), int(height)
+    try:
+        width, height = text.lower().split("x")
+        return int(width), int(height)
+    except ValueError:
+        raise ValueError(f"invalid viewport {text!r}, expected 'WxH' like '1440x900'") from None
 
 
 def find_project_root(start: Path) -> Path | None:

@@ -25,3 +25,18 @@ def test_unimplemented_command_in_project(tmp_path, monkeypatch, capsys):
 
 def test_no_command_shows_usage(capsys):
     assert main([]) == 2
+
+
+@pytest.mark.parametrize(
+    "toml, reason",
+    [
+        ('[foundry\napp_name="D"\n', "foundry.toml:"),
+        ('[foundry]\ntemplate_version=1\n', "foundry.toml: missing 'app_name'"),
+        ('[foundry]\napp_name="D"\ntemplate_version=1\n[check]\nviewports=["1024"]\n', "foundry.toml:"),
+    ],
+)
+def test_malformed_config_exits_2(tmp_path, monkeypatch, capsys, toml, reason):
+    (tmp_path / "foundry.toml").write_text(toml)
+    monkeypatch.chdir(tmp_path)
+    assert main(["check", "--fast"]) == 2
+    assert reason in capsys.readouterr().err

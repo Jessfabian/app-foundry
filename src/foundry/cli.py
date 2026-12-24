@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+import tomllib
 from pathlib import Path
 
 from foundry import __version__
@@ -46,7 +47,14 @@ def _project_config() -> FoundryConfig:
     root = find_project_root(Path.cwd())
     if root is None:
         raise ProjectError("Not a Foundry project (no foundry.toml found)")
-    return load_config(root)
+    try:
+        return load_config(root)
+    except tomllib.TOMLDecodeError as error:
+        raise ProjectError(f"foundry.toml: invalid TOML: {error}") from None
+    except KeyError as error:
+        raise ProjectError(f"foundry.toml: missing {error}") from None
+    except (ValueError, TypeError, AttributeError) as error:
+        raise ProjectError(f"foundry.toml: {error}") from None
 
 
 def main(argv: list[str] | None = None) -> int:
