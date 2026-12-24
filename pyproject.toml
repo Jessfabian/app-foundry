@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "app-foundry"
+version = "0.1.0"
+description = "Scaffold clean Flask desktop-style apps and check them."
+requires-python = ">=3.11"
+dependencies = [
+    "flask>=3",
+    "playwright>=1.45",
+    "pydantic>=2",
+]
+
+[project.optional-dependencies]
+review = ["google-antigravity"]
+
+[project.scripts]
+foundry = "foundry.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+foundry = ["template/**/*", "checks/measure.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "browser: tests that launch a real browser via Playwright",
+]
