@@ -1,0 +1,7 @@
+{#- Busy indicator for content that is still loading. -#}
+{% macro loading(label="Loading…") -%}
+<div class="c-loading" data-component="loading" role="status">
+  <span class="c-loading__spinner" aria-hidden="true"></span>
+  <span class="c-loading__label">{{ label }}</span>
+</div>
+{%- endmacro %}

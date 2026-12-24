@@ -2,9 +2,37 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ app_name }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  {% block page_css %}{% endblock %}
 </head>
-<body>
-  {% block content %}{% endblock %}
+<body data-app-slug="{{ app_slug }}"{% if static_demo %} data-static-demo{% endif %}>
+  <div class="l-shell">
+    {%- if static_demo %}
+    <p class="l-demo-banner" role="note">Live example — changes aren't saved.</p>
+    {%- endif %}
+    <header class="l-shell__header">
+      <a class="l-shell__brand" href="{{ url_for('index') }}">{{ app_name }}</a>
+    </header>
+    <nav class="l-shell__nav" aria-label="Main">
+      <ul class="l-nav">
+        {# foundry:nav #}
+        <li><a class="l-nav__link" href="{{ url_for('tasks.page') }}"{% if request.endpoint == 'tasks.page' %} aria-current="page"{% endif %}>Tasks</a></li>
+        <li><a class="l-nav__link" href="{{ url_for('reports.page') }}"{% if request.endpoint == 'reports.page' %} aria-current="page"{% endif %}>Reports</a></li>
+        {# foundry:nav:end #}
+      </ul>
+    </nav>
+    <main class="l-shell__main" id="main">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  {% from "components/toast.html" import toast %}
+  {{ toast() }}
+  <script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block page_js %}{% endblock %}
 </body>
 </html>

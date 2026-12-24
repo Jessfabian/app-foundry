@@ -1,0 +1,8 @@
+{#- Text button. Extra keyword arguments become attributes: data_modal_open="x" -> data-modal-open="x"; True -> bare attribute. -#}
+{% from "components/icon.html" import icon as icon_svg %}
+{% macro button(label, variant="secondary", size="md", icon=None, action=None, type="button") -%}
+<button type="{{ type }}" class="c-button c-button--{{ variant }} c-button--{{ size }}" data-component="button"
+  {%- if action %} data-action="{{ action }}"{% endif %}
+  {%- for key, value in kwargs.items() if value is not none and value is not false %} {{ key | replace("_", "-") }}{% if value is not true %}="{{ value }}"{% endif %}{% endfor %}>
+  {%- if icon %}{{ icon_svg(icon) }}{% endif %}<span class="c-button__label">{{ label }}</span></button>
+{%- endmacro %}

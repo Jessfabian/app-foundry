@@ -1,0 +1,12 @@
+{#- Modal dialog (native <dialog>). Open with any element carrying data-modal-open="<id>"; Escape or a
+    [data-modal-close] button closes it. Put buttons in a <div class="c-modal__footer"> inside the body. -#}
+{% from "components/icon-button.html" import icon_button %}
+{% macro modal(id, title) -%}
+<dialog class="c-modal" data-component="modal" id="{{ id }}" aria-labelledby="{{ id }}-title">
+  <header class="c-modal__header">
+    <h1 class="c-modal__title" id="{{ id }}-title">{{ title }}</h1>
+    {{ icon_button("close", "Close", data_modal_close=True) }}
+  </header>
+  <div class="c-modal__body">{{ caller() if caller is defined }}</div>
+</dialog>
+{%- endmacro %}

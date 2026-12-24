@@ -1,0 +1,12 @@
+{#- Content card. Body comes from the call block; buttons go in `footer` (HTML from a {% set %} block). -#}
+{% macro card(title=None, footer=None) -%}
+<article class="c-card" data-component="card">
+  {%- if title %}
+  <header class="c-card__header"><h2 class="c-card__title">{{ title }}</h2></header>
+  {%- endif %}
+  <div class="c-card__body">{{ caller() if caller is defined }}</div>
+  {%- if footer %}
+  <footer class="c-card__footer">{{ footer }}</footer>
+  {%- endif %}
+</article>
+{%- endmacro %}

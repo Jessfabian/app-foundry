@@ -1,0 +1,4 @@
+{#- Small status label. tone: neutral, accent, success, warning, danger. -#}
+{% macro badge(label, tone="neutral") -%}
+<span class="c-badge c-badge--{{ tone }}" data-component="badge">{{ label }}</span>
+{%- endmacro %}

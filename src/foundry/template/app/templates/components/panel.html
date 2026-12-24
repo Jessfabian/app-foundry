@@ -1,0 +1,21 @@
+{#- Titled section. Collapsible panels remember their state per `id`. Header buttons go in `actions` (HTML from a {% set %} block). -#}
+{% from "components/icon.html" import icon %}
+{% macro panel(title, id, collapsible=True, actions=None) -%}
+<section class="c-panel" data-component="panel" id="{{ id }}" aria-labelledby="{{ id }}-title"{% if collapsible %} data-collapsible{% endif %}>
+  <header class="c-panel__header">
+    <h2 class="c-panel__title" id="{{ id }}-title">
+      {%- if collapsible -%}
+      <button type="button" class="c-panel__toggle" data-action="toggle" aria-expanded="true" aria-controls="{{ id }}-body">
+        <span>{{ title }}</span>{{ icon("chevron-down") }}
+      </button>
+      {%- else -%}
+      {{ title }}
+      {%- endif -%}
+    </h2>
+    {%- if actions %}
+    <div class="c-panel__actions">{{ actions }}</div>
+    {%- endif %}
+  </header>
+  <div class="c-panel__body" id="{{ id }}-body" data-collapse-body>{{ caller() if caller is defined }}</div>
+</section>
+{%- endmacro %}

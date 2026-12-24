@@ -1,0 +1,9 @@
+{#- Square button with only an icon; `label` is its accessible name and tooltip. Extra kwargs become attributes. -#}
+{% from "components/icon.html" import icon as icon_svg %}
+{% macro icon_button(icon, label, action=None, variant="ghost", size="md") -%}
+<button type="button" class="c-icon-button c-icon-button--{{ variant }} c-icon-button--{{ size }}" data-component="icon-button" aria-label="{{ label }}" title="{{ label }}"
+  {%- if action %} data-action="{{ action }}"{% endif %}
+  {%- for key, value in kwargs.items() if value is not none and value is not false %} {{ key | replace("_", "-") }}{% if value is not true %}="{{ value }}"{% endif %}{% endfor %}>
+  {{- icon_svg(icon) -}}
+</button>
+{%- endmacro %}

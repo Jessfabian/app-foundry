@@ -1,0 +1,7 @@
+{#- Notification area, included once by base.html. Show messages from JS with `toast("Saved")`. -#}
+{% macro toast() -%}
+<div class="c-toast" data-component="toast">
+  <div class="c-toast__stack" data-toast-stack popover="manual" role="region" aria-label="Notifications"></div>
+  <p class="u-visually-hidden" data-toast-live aria-live="polite"></p>
+</div>
+{%- endmacro %}

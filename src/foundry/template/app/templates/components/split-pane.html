@@ -1,0 +1,12 @@
+{#- Two panes side by side with a draggable divider; the size is remembered per `id`.
+    Pass each pane's HTML from a {% set %} block:
+      {% set list_pane %}...{% endset %}{% set detail_pane %}...{% endset %}
+      {{ split_pane("tasks-split", start=list_pane, end=detail_pane) }} -#}
+{% macro split_pane(id, start="", end="", label="Resize panes") -%}
+<div class="c-split-pane" data-component="split-pane" id="{{ id }}" data-resizable>
+  <div class="c-split-pane__pane" id="{{ id }}-start">{{ start }}</div>
+  <div class="c-split-pane__divider" data-resize-handle role="separator" tabindex="0" aria-orientation="vertical"
+    aria-controls="{{ id }}-start" aria-label="{{ label }}" aria-valuemin="20" aria-valuemax="80" aria-valuenow="50"></div>
+  <div class="c-split-pane__pane" id="{{ id }}-end">{{ end }}</div>
+</div>
+{%- endmacro %}

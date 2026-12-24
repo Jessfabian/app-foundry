@@ -1,0 +1,15 @@
+{#- Explains a failure in place of content, with an optional way to recover. -#}
+{% from "components/button.html" import button %}
+{% from "components/icon.html" import icon %}
+{% macro error_state(title="Something went wrong", body=None, action_label=None, action=None) -%}
+<div class="c-error-state" data-component="error-state" role="alert">
+  {{ icon("alert") }}
+  <h2 class="c-error-state__title">{{ title }}</h2>
+  {%- if body %}
+  <p class="c-error-state__body">{{ body }}</p>
+  {%- endif %}
+  {%- if action_label %}
+  <div class="c-error-state__actions">{{ button(action_label, "secondary", action=action) }}</div>
+  {%- endif %}
+</div>
+{%- endmacro %}

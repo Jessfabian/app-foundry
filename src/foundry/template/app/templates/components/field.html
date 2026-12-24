@@ -1,0 +1,34 @@
+{#- Labeled form control. type: any input type, "textarea" or "select" (options: values or (value, label) pairs). -#}
+{% macro field(name, label, type="text", help=None, error=None, value=None, options=None, required=False, placeholder=None, id=None) -%}
+{%- set control_id = id or "field-" ~ name -%}
+{%- set described = [] -%}
+{%- if help %}{% set _ = described.append(control_id ~ "-help") %}{% endif -%}
+{%- if error %}{% set _ = described.append(control_id ~ "-error") %}{% endif -%}
+{%- set common -%}
+class="c-field__control" id="{{ control_id }}" name="{{ name }}"
+{%- if required %} required{% endif %}
+{%- if error %} aria-invalid="true"{% endif %}
+{%- if described %} aria-describedby="{{ described | join(' ') }}"{% endif %}
+{%- endset -%}
+<div class="c-field{% if error %} c-field--invalid{% endif %}" data-component="field">
+  <label class="c-field__label" for="{{ control_id }}">{{ label }}</label>
+  {%- if type == "textarea" %}
+  <textarea {{ common }} rows="4"{% if placeholder %} placeholder="{{ placeholder }}"{% endif %}>{{ value if value is not none }}</textarea>
+  {%- elif type == "select" %}
+  <select {{ common }}>
+    {%- for option in options or [] %}
+    {%- set opt_value, opt_label = (option if option is not string else (option, option)) %}
+    <option value="{{ opt_value }}"{% if value is not none and opt_value|string == value|string %} selected{% endif %}>{{ opt_label }}</option>
+    {%- endfor %}
+  </select>
+  {%- else %}
+  <input {{ common }} type="{{ type }}"{% if value is not none %} value="{{ value }}"{% endif %}{% if placeholder %} placeholder="{{ placeholder }}"{% endif %}>
+  {%- endif %}
+  {%- if help %}
+  <p class="c-field__help" id="{{ control_id }}-help">{{ help }}</p>
+  {%- endif %}
+  {%- if error %}
+  <p class="c-field__error" id="{{ control_id }}-error">{{ error }}</p>
+  {%- endif %}
+</div>
+{%- endmacro %}

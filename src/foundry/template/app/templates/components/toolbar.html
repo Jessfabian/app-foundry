@@ -1,0 +1,4 @@
+{#- A row of controls (filters, bulk actions). Buttons placed here are never "floating". -#}
+{% macro toolbar(label=None) -%}
+<div class="c-toolbar" data-component="toolbar" role="group"{% if label %} aria-label="{{ label }}"{% endif %}>{{ caller() if caller is defined }}</div>
+{%- endmacro %}

@@ -1,0 +1,8 @@
+{#- Link tabs between views. items: [{"key", "label", "href"}]; `active` is the current key. -#}
+{% macro tabs(id, items, active=None, label="Views") -%}
+<nav class="c-tabs" data-component="tabs" id="{{ id }}" aria-label="{{ label }}">
+  {%- for item in items %}
+  <a class="c-tabs__tab" href="{{ item.href }}"{% if item.key == active %} aria-current="page"{% endif %}>{{ item.label }}</a>
+  {%- endfor %}
+</nav>
+{%- endmacro %}

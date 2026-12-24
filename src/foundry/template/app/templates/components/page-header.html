@@ -1,0 +1,14 @@
+{#- Page title row. Page actions go in the call block; they sit top-right. -#}
+{% macro page_header(title, subtitle=None) -%}
+<header class="c-page-header" data-component="page-header">
+  <div class="c-page-header__text">
+    <h1 class="c-page-header__title">{{ title }}</h1>
+    {%- if subtitle %}
+    <p class="c-page-header__subtitle">{{ subtitle }}</p>
+    {%- endif %}
+  </div>
+  {%- if caller is defined %}
+  <div class="c-page-header__actions" data-region="page-actions">{{ caller() }}</div>
+  {%- endif %}
+</header>
+{%- endmacro %}

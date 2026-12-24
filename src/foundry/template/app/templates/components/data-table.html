@@ -1,0 +1,91 @@
+{#- Data table with optional filter box, sortable headers, right-aligned row actions and empty states.
+    columns: strings or dicts {"key", "label", "type": "text"|"number"|"date", "align": "start"|"end", "sortable": bool}
+    rows: dicts (or sqlite rows) with an "id" plus a value per column key.
+    row_actions: True for Edit + Delete, False for none, or a list of {"action", "label", "icon", "variant"}.
+    After changing rows from JS, dispatch `new CustomEvent("foundry:rows-changed")` on the table root. -#}
+{% from "components/icon.html" import icon %}
+{% from "components/icon-button.html" import icon_button %}
+{% from "components/empty-state.html" import empty_state %}
+{% macro data_table(id, columns, rows, row_actions=True, filterable=True, sortable=True, empty_title="Nothing here yet") -%}
+{%- set cols = [] -%}
+{%- for column in columns -%}
+{%- set _ = cols.append(column if column is mapping else {"key": column, "label": column | replace("_", " ") | capitalize}) -%}
+{%- endfor -%}
+{%- if row_actions is sameas true -%}
+{%- set actions = [
+  {"action": "edit", "label": "Edit", "icon": "edit"},
+  {"action": "delete", "label": "Delete", "icon": "trash", "variant": "danger"},
+] -%}
+{%- elif row_actions -%}
+{%- set actions = row_actions -%}
+{%- else -%}
+{%- set actions = [] -%}
+{%- endif -%}
+{%- set total = rows | length -%}
+<div class="c-data-table" data-component="data-table" id="{{ id }}"
+  {%- if filterable %} data-filterable{% endif %}{% if sortable %} data-sortable{% endif %}>
+  {%- if filterable and total %}
+  <div class="c-toolbar c-data-table__toolbar">
+    <label class="c-data-table__search">
+      {{ icon("search") }}
+      <span class="u-visually-hidden">Filter rows</span>
+      <input class="c-data-table__filter" type="search" placeholder="Filter…" autocomplete="off" data-filter-input aria-controls="{{ id }}-table">
+    </label>
+    <span class="c-data-table__count" data-filter-count>{{ total }} {{ "row" if total == 1 else "rows" }}</span>
+  </div>
+  {%- endif %}
+  {%- if total %}
+  <div class="c-data-table__scroll">
+    <table class="c-data-table__table" id="{{ id }}-table">
+      <thead>
+        <tr>
+          {%- for col in cols %}
+          {%- set can_sort = sortable and col.get("sortable", True) %}
+          <th scope="col" class="c-data-table__th{% if col.get('align') == 'end' %} c-data-table__th--end{% endif %}" data-key="{{ col.key }}" data-type="{{ col.get('type', 'text') }}">
+            {%- if can_sort -%}
+            <button type="button" class="c-data-table__sort" data-action="sort" aria-description="Sortable">{{ col.label }}{{ icon("chevron-down") }}</button>
+            {%- else -%}
+            {{ col.label }}
+            {%- endif -%}
+          </th>
+          {%- endfor %}
+          {%- if actions %}
+          <th scope="col" class="c-data-table__th c-data-table__th--actions"><span class="u-visually-hidden">Actions</span></th>
+          {%- endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {%- for row in rows %}
+        <tr class="c-data-table__row" data-id="{{ row['id'] }}">
+          {%- for col in cols %}
+          {%- set value = row[col.key] %}
+          <td class="c-data-table__cell{% if col.get('align') == 'end' %} c-data-table__cell--end{% endif %}" data-key="{{ col.key }}" data-value="{{ value if value is not none }}"
+            {%- if value is not none and value | string | length > 40 %} title="{{ value }}"{% endif %}>
+            {{- value if value is not none and value | string | length else "—" -}}
+          </td>
+          {%- endfor %}
+          {%- if actions %}
+          <td class="c-data-table__cell c-data-table__cell--actions">
+            <div class="c-data-table__actions">
+              {%- for item in actions %}
+              {{ icon_button(item.icon, item.label, action=item.action, variant=item.get("variant", "ghost"), size="sm") }}
+              {%- endfor %}
+            </div>
+          </td>
+          {%- endif %}
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+    {%- if filterable %}
+    <div class="c-data-table__no-match" data-filter-empty hidden>
+      {{ empty_state("No matching rows", "Try a different filter.", action_label="Clear filter", action="clear-filter") }}
+    </div>
+    {%- endif %}
+    <p class="u-visually-hidden" role="status" data-table-status></p>
+  </div>
+  {%- else %}
+  {{ empty_state(empty_title, "") }}
+  {%- endif %}
+</div>
+{%- endmacro %}

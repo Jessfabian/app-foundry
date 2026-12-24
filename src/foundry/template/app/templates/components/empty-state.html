@@ -1,0 +1,15 @@
+{#- Shown when there is nothing to list yet. The optional action is the obvious next step. -#}
+{% from "components/button.html" import button %}
+{% from "components/icon.html" import icon %}
+{% macro empty_state(title, body, action_label=None, action=None) -%}
+<div class="c-empty-state" data-component="empty-state">
+  {{ icon("inbox") }}
+  <h2 class="c-empty-state__title">{{ title }}</h2>
+  {%- if body %}
+  <p class="c-empty-state__body">{{ body }}</p>
+  {%- endif %}
+  {%- if action_label %}
+  <div class="c-empty-state__actions">{{ button(action_label, "primary", action=action) }}</div>
+  {%- endif %}
+</div>
+{%- endmacro %}

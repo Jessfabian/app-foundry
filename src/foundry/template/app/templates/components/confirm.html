@@ -1,0 +1,13 @@
+{#- Confirmation for destructive actions. In JS: `if (await confirmDialog("<id>")) { ... }`. -#}
+{% macro confirm(id, message, confirm_label="Delete") -%}
+<dialog class="c-confirm" data-component="confirm" id="{{ id }}" aria-labelledby="{{ id }}-title" aria-describedby="{{ id }}-body">
+  <div class="c-modal__body">
+    <h1 class="c-modal__title" id="{{ id }}-title">{{ message }}</h1>
+    <p class="c-confirm__body" id="{{ id }}-body">This can't be undone.</p>
+    <form method="dialog" class="c-modal__footer">
+      <button type="submit" class="c-button c-button--secondary c-button--md" data-component="button" value="cancel" autofocus><span class="c-button__label">Cancel</span></button>
+      <button type="submit" class="c-button c-button--danger c-button--md" data-component="button" value="confirm" data-action="confirm"><span class="c-button__label">{{ confirm_label }}</span></button>
+    </form>
+  </div>
+</dialog>
+{%- endmacro %}

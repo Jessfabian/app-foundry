@@ -16,6 +16,7 @@ from flask import Flask, redirect, url_for
 from app import db, seed
 
 APP_NAME = "__APP_NAME__"
+APP_SLUG = "__APP_SLUG__"
 STALE_SECONDS = 24 * 60 * 60
 
 
@@ -52,6 +53,7 @@ def create_app(config: dict | None = None) -> Flask:
     app = Flask(__name__)
     app.config.update(
         APP_NAME=APP_NAME,
+        APP_SLUG=APP_SLUG,
         FOUNDRY_CHECK=_flag("FOUNDRY_CHECK"),
         FOUNDRY_SCENARIO=os.environ.get("FOUNDRY_SCENARIO", "one"),
         STATIC_DEMO=_flag("FOUNDRY_STATIC_EXPORT"),
@@ -71,7 +73,11 @@ def create_app(config: dict | None = None) -> Flask:
 
     @app.context_processor
     def _globals() -> dict:
-        return {"app_name": app.config["APP_NAME"], "static_demo": app.config["STATIC_DEMO"]}
+        return {
+            "app_name": app.config["APP_NAME"],
+            "app_slug": app.config["APP_SLUG"],
+            "static_demo": app.config["STATIC_DEMO"],
+        }
 
     @app.get("/")
     def index():
