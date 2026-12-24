@@ -106,6 +106,10 @@ API_SCRIPT = textwrap.dedent(
     out["delete_status"] = client.delete(f"/api/tasks/{task['id']}").status_code
     out["missing_delete"] = client.delete(f"/api/tasks/{task['id']}").status_code
     out["missing_patch"] = client.patch("/api/tasks/99999", json={"status": "done"}).status_code
+    out["non_string_title"] = client.post("/api/tasks", json={"title": 42}).status_code
+    out["non_string_status"] = client.post("/api/tasks", json={"title": "Ok", "status": ["done"]}).status_code
+    out["patch_no_body"] = client.patch("/api/tasks/1").status_code
+    out["patch_list_body"] = client.patch("/api/tasks/1", json=["done"]).status_code
     print(json.dumps(out))
     """
 )
@@ -121,6 +125,10 @@ def test_api_crud(project):
     assert out["delete_status"] == 204
     assert out["missing_delete"] == 404
     assert out["missing_patch"] == 404
+    assert out["non_string_title"] == 400
+    assert out["non_string_status"] == 400
+    assert out["patch_no_body"] == 400
+    assert out["patch_list_body"] == 400
 
 
 def test_template_has_no_unrendered_placeholders(project):
@@ -138,9 +146,13 @@ def test_rendered_foundry_toml_loads_with_defaults(project):
 
 
 def test_generated_app_own_tests_pass(project):
+    ini = (project / "pytest.ini").read_text(encoding="utf-8")
+    assert "pythonpath = ." in ini and "testpaths = tests" in ini
     env = {k: v for k, v in os.environ.items() if not k.startswith("FOUNDRY_")}
+    # -P keeps the cwd off sys.path, so this behaves like running bare `pytest`
     proc = subprocess.run(
-        [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"],
+        [sys.executable, "-P", "-m", "pytest", "-q", "-p", "no:cacheprovider"],
         cwd=project, env=env, capture_output=True, text=True, timeout=120,
     )
     assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert "passed" in proc.stdout

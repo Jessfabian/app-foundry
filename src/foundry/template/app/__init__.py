@@ -28,8 +28,11 @@ def _temp_database(scenario: str) -> Path:
     folder = Path(tempfile.gettempdir()) / "foundry-check"
     folder.mkdir(exist_ok=True)
     for stale in folder.glob("*.db"):  # left behind by killed processes
-        if time.time() - stale.stat().st_mtime > STALE_SECONDS:
-            stale.unlink(missing_ok=True)
+        try:
+            if time.time() - stale.stat().st_mtime > STALE_SECONDS:
+                stale.unlink()
+        except OSError:  # removed by another run, or still open on Windows
+            pass
     handle, name = tempfile.mkstemp(prefix=f"{scenario}-", suffix=".db", dir=folder)
     os.close(handle)
     path = Path(name)

@@ -27,13 +27,15 @@ def _clean(fields: dict) -> dict:
         if key not in EDITABLE:
             raise TaskError(f"Unknown field: {key}")
         if key == "title":
-            value = (value or "").strip()
+            if not isinstance(value, str):
+                raise TaskError("Title must be text")
+            value = value.strip()
             if not value:
                 raise TaskError("Title is required")
             if len(value) > MAX_TITLE:
                 raise TaskError(f"Title must be at most {MAX_TITLE} characters")
         elif key == "status":
-            if value not in STATUSES:
+            if not isinstance(value, str) or value not in STATUSES:
                 raise TaskError(f"Status must be one of: {', '.join(STATUSES)}")
         elif key == "due":
             value = value or None

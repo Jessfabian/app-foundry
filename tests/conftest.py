@@ -37,6 +37,8 @@ def rendered_project(tmp_path):
         tokens = dest / "app" / "static" / "css" / "tokens.css"
         if tokens.exists():
             text = tokens.read_text(encoding="utf-8")
+            if TOKENS_PLACEHOLDER not in text:
+                raise AssertionError(f"{tokens} exists but lacks {TOKENS_PLACEHOLDER}")
             tokens.write_text(text.replace(TOKENS_PLACEHOLDER, render_tokens("calm", "#3b6cf6")), encoding="utf-8")
         return dest
 

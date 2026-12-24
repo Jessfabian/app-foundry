@@ -13,9 +13,10 @@ def _error(message: str, status: int):
     return jsonify({"error": message}), status
 
 
-def _body() -> dict:
+def _body() -> dict | None:
+    """The request's JSON object, or None if the body is missing or not an object."""
     data = request.get_json(silent=True)
-    return data if isinstance(data, dict) else {}
+    return data if isinstance(data, dict) else None
 
 
 @bp.get("/tasks")
@@ -34,6 +35,8 @@ def list_tasks():
 @bp.post("/tasks")
 def create_task():
     data = _body()
+    if data is None:
+        return _error("Send the task as a JSON object", 400)
     try:
         task = tasks.create_task(
             title=data.get("title", ""), status=data.get("status", "todo"), due=data.get("due")
@@ -46,6 +49,8 @@ def create_task():
 @bp.patch("/tasks/<int:id>")
 def update_task(id: int):
     fields = _body()
+    if fields is None:
+        return _error("Send the changes as a JSON object", 400)
     if "id" in fields:
         return _error("Unknown field: id", 400)
     try:

@@ -1,2 +1,3 @@
 -r requirements.txt
+pytest
 app-foundry @ git+https://github.com/Jessfabian/app-foundry@v0.1.0

@@ -41,3 +41,7 @@ def test_rejects_bad_input():
         tasks.create_task("Ok", status="maybe")
     with pytest.raises(tasks.TaskError):
         tasks.create_task("Ok", due="next week")
+    with pytest.raises(tasks.TaskError):
+        tasks.create_task(42)
+    with pytest.raises(tasks.TaskError):
+        tasks.create_task("Ok", status=None)
