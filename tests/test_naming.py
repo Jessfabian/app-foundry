@@ -20,6 +20,11 @@ def test_slugify_transliterates_and_collapses():
     assert slugify("Café -- Orders 2") == "cafe-orders-2"
 
 
+def test_slugify_transliterates_special_letters():
+    assert slugify("Straße") == "strasse"
+    assert slugify("Æsir Øl Łódź Œuvre Đak Þór") == "aesir-ol-lodz-oeuvre-dak-thor"
+
+
 def test_slugify_rejects_empty_result():
     with pytest.raises(ValueError):
         slugify("!!! ")
@@ -30,7 +35,7 @@ def test_is_kebab_file_true(name):
     assert is_kebab_file(name)
 
 
-@pytest.mark.parametrize("name", ["OrdersList.css", "orders list.css", "orders_list.css", "orders", "-a.css"])
+@pytest.mark.parametrize("name", ["OrdersList.css", "orders list.css", "orders_list.css", "orders", "-a.css", "a.css\n"])
 def test_is_kebab_file_false(name):
     assert not is_kebab_file(name)
 
@@ -38,12 +43,13 @@ def test_is_kebab_file_false(name):
 def test_is_kebab_dir():
     assert is_kebab_dir("pages") and is_kebab_dir("orders-list")
     assert not is_kebab_dir("Pages") and not is_kebab_dir("orders_list") and not is_kebab_dir("a.b")
+    assert not is_kebab_dir("orders\n")
 
 
 def test_is_snake_module():
     for ok in ["orders_list.py", "seed.py", "__init__.py", "_helpers.py", "orders_list"]:
         assert is_snake_module(ok), ok
-    for bad in ["orders-list.py", "OrdersList.py", "orders list.py", "orders__list.py"]:
+    for bad in ["orders-list.py", "OrdersList.py", "orders list.py", "orders__list.py", "seed.py\n", "seed\n"]:
         assert not is_snake_module(bad), bad
 
 
@@ -79,7 +85,7 @@ def test_screen_paths():
     )
 
 
-@pytest.mark.parametrize("screen", ["Orders", "orders_list", "orders list", ""])
+@pytest.mark.parametrize("screen", ["Orders", "orders_list", "orders list", "", "orders\n"])
 def test_screen_paths_rejects_non_kebab(screen):
     with pytest.raises(ValueError):
         screen_paths(screen)

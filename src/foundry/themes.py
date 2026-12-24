@@ -61,7 +61,7 @@ def render_tokens(theme: str, accent: str) -> str:
     """Full text of `static/css/tokens.css` for a theme and accent color."""
     if theme not in THEMES:
         raise ValueError(f"Unknown theme {theme!r}; choose one of: {', '.join(THEMES)}")
-    if not ACCENT_RE.match(accent):
+    if not ACCENT_RE.fullmatch(accent):
         raise ValueError(f"Accent must be a hex color like #3b6cf6: {accent!r}")
 
     lines = [":root {", "  /* Colors */"]

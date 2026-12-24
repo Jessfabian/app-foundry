@@ -47,7 +47,7 @@ def test_render_tokens_per_theme_differs():
     assert render_tokens("dark", "#3b6cf6") != render_tokens("warm", "#3b6cf6")
 
 
-@pytest.mark.parametrize(("theme", "accent"), [("neon", "#000000"), ("calm", "blue"), ("calm", "#fff"), ("calm", "#3b6cf6 ")])
+@pytest.mark.parametrize(("theme", "accent"), [("neon", "#000000"), ("calm", "blue"), ("calm", "#fff"), ("calm", "#3b6cf6 "), ("calm", "#3b6cf6\n")])
 def test_render_tokens_rejects_bad_input(theme, accent):
     with pytest.raises(ValueError):
         render_tokens(theme, accent)
